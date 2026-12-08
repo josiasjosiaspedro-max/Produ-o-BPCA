@@ -2,11 +2,12 @@
 
 const SCOPE = self.registration.scope;
 const PREFIX = `producao-bpac:${SCOPE}:`;
-const CACHE = `${PREFIX}1.2.1`;
+const CACHE = `${PREFIX}1.2.2`;
 const APP = new URL('index.html', SCOPE).href;
 const SHELL = [
-  'index.html', 'app.css', 'js/dados.js', 'js/relatorios.js', 'js/app.js', 'js/bpa.js', 'js/pwa.js',
+  'index.html', 'app.css', 'js/dados.js', 'js/relatorios.js', 'js/app.js', 'js/bpa.js', 'js/pdf.js', 'js/pwa.js',
   'assets/formulario-bpa.png', 'assets/modelo-word.js', 'manifest.webmanifest',
+  'assets/vendor/pdfmake-0.3.16.min.js', 'assets/vendor/pdfmake-0.3.16-roboto.js',
   'icons/icon-48.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'
 ].map(path => new URL(path, SCOPE).href);
 

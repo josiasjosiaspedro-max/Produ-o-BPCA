@@ -73,15 +73,24 @@ function tableReport({ages, totals, total}, series = codes) {
   </table></div>`;
 }
 
-function reportPrint(data, period, series = codes) {
+function reportCharts(data, series) {
   const step = chartStep(data.ages, series);
   const charts = [];
   for (let i = 0; i < data.ages.length; i += 10) {
     charts.push(chart(data.ages.slice(i, i + 10), {series, step, interactive: false}));
   }
+  return charts;
+}
+
+function reportSubtitle(period, series) {
   const specialty = series.length === 1 ? ` · ${types[series[0]]}` : '';
+  return `Núcleo de Apoio à Saúde Mental — São Caetano, PE · ${period}${specialty}`;
+}
+
+function reportPrint(data, period, series = codes) {
+  const charts = reportCharts(data, series);
   return `<div class="reportprint"><h2>Produção BPA-C — Relatório mensal</h2>
-    <p>Núcleo de Apoio à Saúde Mental — São Caetano, PE · ${period}${specialty}</p>
+    <p>${reportSubtitle(period, series)}</p>
     <div class="metrics">${metricHTML(data, series)}</div>
     <h3>Distribuição dos atendimentos por idade</h3>
     ${(charts.length ? charts : [chart([])]).map(plot => `<div class="print-chart">${plot}</div>`).join('')}

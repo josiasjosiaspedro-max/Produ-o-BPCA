@@ -148,6 +148,12 @@ footer span { display: block; }
 #toast { position: fixed; z-index: 8; right: 1rem; bottom: calc(4.5rem + env(safe-area-inset-bottom)); max-width: min(26rem, calc(100% - 2rem)); border-radius: 9px; background: var(--navy); color: white; font-size: .9rem; }
 #toast:not(:empty) { padding: .75rem 1rem; }
 #printarea { display: none; }
+#pdfdialog { width: min(28rem, calc(100% - 2rem)); color: var(--ink); border: 1px solid var(--line); border-radius: 13px; padding: 1.2rem; }
+#pdfdialog::backdrop { background: #112b5066; }
+#pdfdialog h2 { font-size: 1.25rem; margin-bottom: .85rem; }
+#pdfstatus:not(:empty) { margin-top: .65rem; }
+.pdf-link { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem .85rem; border: 1px solid #bfccd9; border-radius: 9px; color: var(--navy); text-decoration: none; font-size: .88rem; font-weight: 650; }
+.pdf-link:hover { background: var(--soft-blue); }
 @media (max-width: 619px) {
   .records, .records tbody { display: block; }
   .records thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }

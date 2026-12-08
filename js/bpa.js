@@ -154,20 +154,24 @@ function formImageReady() {
   });
 }
 
+function loadScript(source) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = source;
+    script.onload = resolve;
+    script.onerror = () => {
+      script.remove();
+      reject(new Error('Recurso indisponível.'));
+    };
+    document.head.append(script);
+  });
+}
+
 let wordTemplate;
 function loadWordTemplate() {
-  if (!wordTemplate) {
-    wordTemplate = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = 'assets/modelo-word.js';
-      script.onload = resolve;
-      script.onerror = () => {
-        script.remove();
-        wordTemplate = undefined;
-        reject(new Error('Modelo Word indisponível.'));
-      };
-      document.head.append(script);
-    });
-  }
+  wordTemplate ??= loadScript('assets/modelo-word.js').catch(error => {
+    wordTemplate = undefined;
+    throw error;
+  });
   return wordTemplate;
 }

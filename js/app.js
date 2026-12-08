@@ -254,7 +254,7 @@ function renderBPA() {
   $('bpastats').textContent = `${monthLabel()} · ${fmt(sum(list))} atendimento(s) · ${fmt(pages.length)} folha(s)`;
   $('bpawarning').innerHTML = warnings.map(text => `<p class="notice">${text}</p>`).join('');
   $('preview').innerHTML = pages.slice(0, 999).map(pageSVG).join('');
-  $('printbpa').disabled = $('word').disabled = pages.length > 999;
+  $('printbpa').disabled = $('pdfbpa').disabled = $('word').disabled = pages.length > 999;
 }
 
 function fillSettings() {
@@ -305,7 +305,14 @@ $('zoom').onclick = () => {
   $('zoom').setAttribute('aria-pressed', String(expanded));
   $('zoom').textContent = expanded ? 'Ajustar à tela' : 'Ampliar folhas';
 };
+function exportBpaDocument() {
+  if (bpa.estimated && !confirm('Há idades estimadas. Deseja gerar o PDF mesmo assim?')) return;
+  const html = $('preview').innerHTML;
+  return exportPDF(`BPA-C_${month}_${bpa.filter}.pdf`, () => bpaPDF(html));
+}
+$('pdfbpa').onclick = exportBpaDocument;
 $('printbpa').onclick = async () => {
+  if (navigator.standalone === true) return exportBpaDocument();
   if (bpa.estimated && !confirm('Há idades estimadas. Deseja imprimir mesmo assim?')) return;
   const html = $('preview').innerHTML;
   try {
@@ -334,7 +341,15 @@ $('word').onclick = async () => {
   }
 };
 $('reportfilter').onchange = renderReport;
+function exportMonthlyDocument() {
+  const {data, series, filter} = monthlyReport();
+  const period = monthLabel();
+  const suffix = filter === 'all' ? '' : `_${filter}`;
+  return exportPDF(`Producao_${month}${suffix}.pdf`, () => reportPDF(data, period, series));
+}
+$('pdfreport').onclick = exportMonthlyDocument;
 $('printreport').onclick = () => {
+  if (navigator.standalone === true) return exportMonthlyDocument();
   const {data, series} = monthlyReport();
   printHTML(reportPrint(data, monthLabel(), series));
 };

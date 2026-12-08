@@ -15,6 +15,7 @@
   <script defer src="js/dados.js"></script>
   <script defer src="js/relatorios.js"></script>
   <script defer src="js/bpa.js"></script>
+  <script defer src="js/pdf.js"></script>
   <script defer src="js/app.js"></script>
   <script defer src="js/pwa.js"></script>
 </head>
@@ -50,7 +51,7 @@
         <button type="button" data-tab="relatorios"><svg class="icon"><use href="#i-chart"/></svg><span>Relatórios</span></button>
         <button type="button" data-tab="bpa"><svg class="icon"><use href="#i-form"/></svg><span>Gerar BPA-C</span></button>
       </nav>
-      <div class="sidebar-footer"><span>Produção BPA-C</span><small>Versão 1.2.1</small></div>
+      <div class="sidebar-footer"><span>Produção BPA-C</span><small>Versão 1.2.2</small></div>
     </aside>
     <main id="main">
       <div class="page-head">
@@ -147,7 +148,9 @@
             <option value="all">Todas</option><option value="225133">Psiquiatria</option><option value="225112">Neuropediatria</option>
           </select></div>
           <div class="buttons">
-            <button type="button" id="printreport" class="secondary">Imprimir / PDF</button><button type="button" id="csv">Exportar CSV</button>
+            <button type="button" id="printreport" class="secondary">Imprimir</button>
+            <button type="button" id="pdfreport">Baixar PDF</button>
+            <button type="button" id="csv" class="secondary">Exportar CSV</button>
           </div>
         </div>
         <div id="reportmetrics" class="metrics"></div>
@@ -168,7 +171,9 @@
           </div>
           <div id="bpawarning"></div>
           <div class="buttons">
-            <button type="button" id="printbpa">Imprimir / Salvar PDF</button><button type="button" id="word" class="secondary">Baixar Word (.docx)</button>
+            <button type="button" id="printbpa" class="secondary">Imprimir</button>
+            <button type="button" id="pdfbpa">Baixar PDF</button>
+            <button type="button" id="word" class="secondary">Baixar Word (.docx)</button>
           </div>
         </div>
         <div class="section-head preview-head"><h3>Pré-visualização</h3><button type="button" id="zoom" class="secondary" aria-pressed="false">Ampliar folhas</button></div>
@@ -206,10 +211,20 @@
           </div>
         </div>
       </section>
-      <footer>Produção BPA-C · Versão 1.2.1 <span>Ferramenta independente, sem integração ao SIA/SUS.</span></footer>
+      <footer>Produção BPA-C · Versão 1.2.2 <span>Ferramenta independente, sem integração ao SIA/SUS.</span></footer>
     </main>
   </div>
   <div id="toast" role="status" aria-atomic="true"></div>
   <div id="printarea"></div>
+  <dialog id="pdfdialog" aria-labelledby="pdftitle">
+    <h2 id="pdftitle">PDF pronto</h2>
+    <form method="dialog" class="buttons">
+      <button type="button" id="sharepdf">Compartilhar / imprimir</button>
+      <a id="savepdf" class="pdf-link" download>Baixar PDF</a>
+      <a id="openpdf" class="pdf-link" target="_blank" rel="noopener" hidden>Abrir PDF</a>
+      <button class="secondary">Fechar</button>
+    </form>
+    <p id="pdfstatus" role="status"></p>
+  </dialog>
 </body>
 </html>

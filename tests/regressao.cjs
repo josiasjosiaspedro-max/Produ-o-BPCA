@@ -146,6 +146,8 @@ async function operation(browser, base) {
     const csv = await download(page, '#csv', `relatorio-${cbo}.csv`);
     assert.equal(csv.toString(), `\uFEFFCompetência;Idade;${name}\r\n2025-04;${age};${qty}`);
     await print(page, '#printreport', `relatorio-${cbo}.pdf`);
+    const pdf = await download(page, '#pdfreport', `relatorio-baixado-${cbo}.pdf`);
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
   }
   await page.locator('#month-prev').click();
   assert.equal(await page.locator('#reportfilter').inputValue(), '225112');
@@ -157,6 +159,8 @@ async function operation(browser, base) {
   log('relatórios mensais por especialidade · total, gráfico, tabela, CSV, impressão e competência sem dados');
   await nav(page, 'bpa');
   assert.match(await page.locator('#bpastats').innerText(), /6 atendimento/);
+  const bpaPDF = await download(page, '#pdfbpa', 'bpa-baixado.pdf');
+  assert.equal(bpaPDF.subarray(0, 5).toString(), '%PDF-');
   await page.locator('#month-prev').click();
   assert.match(await page.locator('#bpastats').innerText(), /Março de 2025 · 0 atendimento/);
   await page.locator('#month-next').click();
@@ -290,6 +294,37 @@ async function upgrade(base) {
   }
 }
 
+async function installedPDF(browser, base) {
+  const [ctx, errors] = await context(browser, {viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
+  await ctx.addInitScript(() => {
+    Object.defineProperty(navigator, 'standalone', {value: true});
+    navigator.canShare = ({files}) => files[0]?.type === 'application/pdf';
+    navigator.share = async ({files: [file]}) => {
+      window.sharedPDF = {name: file.name, header: await file.slice(0, 5).text()};
+    };
+    window.print = () => { throw new Error('Impressão do navegador indisponível no modo instalado.'); };
+  });
+  const page = await ctx.newPage();
+  await page.goto(base + '/v12/');
+  await selectMonth(page, '2025-04');
+  await nav(page, 'relatorios');
+  await page.locator('#reportfilter').selectOption('225112');
+  await page.locator('#printreport').click();
+  await page.locator('#pdfdialog').waitFor({state: 'visible'});
+  await page.locator('#sharepdf').click();
+  await page.locator('#pdfdialog').waitFor({state: 'hidden'});
+  assert.deepEqual(await page.evaluate(() => window.sharedPDF), {name: 'Producao_2025-04_225112.pdf', header: '%PDF-'});
+  await nav(page, 'bpa');
+  await page.locator('#printbpa').click();
+  await page.locator('#pdfdialog').waitFor({state: 'visible'});
+  const pdf = await download(page, '#savepdf', 'bpa-modo-instalado.pdf');
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+  await page.getByRole('button', {name: 'Fechar', exact: true}).click();
+  assert.deepEqual(errors, []);
+  await ctx.close();
+  log('modo instalado simulado: impressão abre compartilhamento e oferece download de PDF');
+}
+
 async function testUpdate(ctx, base) {
   const errors = [];
   const page = ctx.pages()[0];
@@ -331,6 +366,8 @@ async function testUpdate(ctx, base) {
   await page.locator('#reportfilter').selectOption('225112');
   assert.deepEqual(await page.locator('#reporttable thead th').allTextContents(), ['Idade', 'Neuropediatria']);
   assert.deepEqual(await page.locator('#reportmetrics strong').allTextContents(), ['156']);
+  const pdf = await download(page, '#pdfreport', 'offline-relatorio.pdf');
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
   await nav(page, 'bpa');
   assert.equal(await page.locator('#preview .sheet').count(), 2);
   await print(page, '#printbpa', 'offline-bpa.pdf');
@@ -414,6 +451,7 @@ async function integrity(browser, base) {
   try {
     await operation(browser, base);
     await compare(browser, base);
+    await installedPDF(browser, base);
     await upgrade(base);
     await integrity(browser, base);
   } finally {
