@@ -1,16 +1,27 @@
-PRODUÇÃO BPA-C — versão 1.1 (homologação)
+PRODUÇÃO BPA-C · VERSÃO 1.2
 Núcleo de Apoio à Saúde Mental — São Caetano, PE
 
-O ícone escolhido foi preservado, apenas redimensionado. As funções da versão 1.0 foram mantidas.
+HOMOLOGAÇÃO
+Use somente dados fictícios na homologação. A origem de homologação tem armazenamento
+próprio. O uso ao lado da v1.1 em outro caminho no mesmo domínio compartilharia os
+registros, por isso use outro domínio, subdomínio ou porta.
 
 INSTALAÇÃO
-Publique o conteúdo completo desta pasta (index.html, manifest.webmanifest, sw.js e icons/) em hospedagem estática HTTPS.
-Android: abra o endereço no Chrome e toque em Instalar aplicativo ou use o menu do navegador.
-iPhone: abra no Safari, Compartilhar > Adicionar à Tela de Início.
-Windows: abra no Edge ou Chrome, use Instalar aplicativo (ou menu Aplicativos). A instalação é uma PWA, não um .exe.
-Para teste no próprio computador, se Python 3 estiver instalado, abra um terminal nesta pasta e execute: python -m http.server 8765 --bind 127.0.0.1. Abra http://localhost:8765/ no navegador.
-O arquivo index.html também pode ser aberto diretamente, mas a instalação e o modo offline PWA exigem HTTPS ou localhost.
-Após o primeiro acesso online e a ativação do service worker, os arquivos do aplicativo ficam disponíveis offline.
+Publique index.html, app.css, manifest.webmanifest, sw.js e as pastas assets/, icons/ e js/
+na mesma raiz de hospedagem estática HTTPS. GitHub Pages é compatível com subdiretórios.
+Para teste local, execute: python -m http.server 8765 --bind 127.0.0.1
+Abra http://localhost:8765/. A instalação e o modo offline exigem HTTPS ou localhost.
 
-IMPORTANTE
-Esta versão não foi publicada. Armazena dados no navegador, sem login, sem sincronização e sem envio ao SIA/SUS. Exporte um backup antes de migrar de endereço, navegador ou dispositivo. Use dados fictícios nesta fase. A idade pelo ano de nascimento é estimada; confira a idade real antes de emitir o BPA-C. Confira os dados oficiais do estabelecimento e códigos. As marcas do formulário permanecem as redesenhadas da versão 1.0.
+Android: Chrome, menu Instalar aplicativo ou Adicionar à tela inicial.
+iPhone: Safari, Compartilhar > Adicionar à Tela de Início.
+Windows: Edge ou Chrome, menu Aplicativos > Instalar.
+O app também oferece Início > Configurações > Instalar aplicativo pelo ícone de engrenagem.
+Abra primeiro online e confira o estado do modo offline em Configurações.
+
+DADOS
+Os dados ficam no navegador e não são enviados ao SIA/SUS. Faça backup regularmente
+e guarde o JSON em local protegido. A idade calculada pelo ano é estimada.
+Confira a idade real e os códigos oficiais antes da emissão.
+
+ATUALIZAÇÃO DA ORIGEM OFICIAL E RESTAURAÇÃO
+Veja docs/operacao.md. O ZIP de código não substitui o backup de dados do navegador.
