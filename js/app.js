@@ -39,6 +39,21 @@ function competence() {
   return monthly;
 }
 
+function monthlyReport() {
+  const {list, report} = competence();
+  const filter = $('reportfilter').value;
+  return filter === 'all'
+    ? {data: report, series: codes, filter}
+    : {data: summarize(list.filter(row => row.code === filter)), series: [filter], filter};
+}
+
+function renderReport() {
+  const {data, series} = monthlyReport();
+  $('reportmetrics').innerHTML = metricHTML(data, series);
+  $('reportchart').innerHTML = chart(data.ages, {series});
+  $('reporttable').innerHTML = tableReport(data, series);
+}
+
 function refreshStorageView() {
   $('storage-warning').hidden = !storageIssue;
   $('backup').disabled = storageIssue;
@@ -81,9 +96,7 @@ function render() {
       renderRecords();
       break;
     case 'relatorios':
-      $('reportmetrics').innerHTML = metricHTML(report);
-      $('reportchart').innerHTML = chart(report.ages);
-      $('reporttable').innerHTML = tableReport(report);
+      renderReport();
       break;
     case 'bpa':
       renderBPA();
@@ -320,8 +333,16 @@ $('word').onclick = async () => {
     $('word').disabled = bpa.pages.length > 999;
   }
 };
-$('printreport').onclick = () => printHTML(reportPrint(competence().report, monthLabel()));
-$('csv').onclick = () => download(`Producao_${month}.csv`, new Blob([csvReport(competence().report, month)], {type: 'text/csv;charset=utf-8'}));
+$('reportfilter').onchange = renderReport;
+$('printreport').onclick = () => {
+  const {data, series} = monthlyReport();
+  printHTML(reportPrint(data, monthLabel(), series));
+};
+$('csv').onclick = () => {
+  const {data, series, filter} = monthlyReport();
+  const suffix = filter === 'all' ? '' : `_${filter}`;
+  download(`Producao_${month}${suffix}.csv`, new Blob([csvReport(data, month, series)], {type: 'text/csv;charset=utf-8'}));
+};
 
 $('settings').onsubmit = async event => {
   event.preventDefault();

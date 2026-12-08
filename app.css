@@ -194,7 +194,7 @@ footer span { display: block; }
   .sheet:last-child { break-after: auto; }
   .reportprint { padding: 14mm; font-size: 12px; }
   .reportprint .chartscroll { overflow: visible; }
-  .reportprint .chartscroll svg { width: 100% !important; height: auto; }
+  .reportprint .chartscroll svg { width: 100% !important; height: auto; max-height: 65mm; }
   .reportprint table { break-inside: auto; }
   .reportprint tr, .print-chart { break-inside: avoid; }
   .reportprint .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }

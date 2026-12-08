@@ -2,7 +2,7 @@
 
 const SCOPE = self.registration.scope;
 const PREFIX = `producao-bpac:${SCOPE}:`;
-const CACHE = `${PREFIX}1.2.0`;
+const CACHE = `${PREFIX}1.2.1`;
 const APP = new URL('index.html', SCOPE).href;
 const SHELL = [
   'index.html', 'app.css', 'js/dados.js', 'js/relatorios.js', 'js/app.js', 'js/bpa.js', 'js/pwa.js',

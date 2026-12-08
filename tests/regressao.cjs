@@ -136,6 +136,25 @@ async function operation(browser, base) {
   assert.equal(await page.locator('#homechart rect').count(), 4);
   await nav(page, 'relatorios');
   assert.deepEqual(await page.locator('#reporttable tfoot td').allTextContents(), ['1', '5', '6']);
+  for (const [cbo, name, age, qty] of [['225133', 'Psiquiatria', 25, 1], ['225112', 'Neuropediatria', 14, 5]]) {
+    await page.locator('#reportfilter').selectOption(cbo);
+    assert.deepEqual(await page.locator('#reportmetrics strong').allTextContents(), [String(qty)]);
+    assert.deepEqual(await page.locator('#reporttable thead th').allTextContents(), ['Idade', name]);
+    assert.deepEqual(await page.locator('#reporttable tbody th').allTextContents(), [`${age} anos`]);
+    assert.deepEqual(await page.locator('#reporttable tfoot td').allTextContents(), [String(qty)]);
+    assert.deepEqual(await page.locator('#reportchart rect title').allTextContents(), [`${age} anos · ${name}: ${qty}`]);
+    const csv = await download(page, '#csv', `relatorio-${cbo}.csv`);
+    assert.equal(csv.toString(), `\uFEFFCompetência;Idade;${name}\r\n2025-04;${age};${qty}`);
+    await print(page, '#printreport', `relatorio-${cbo}.pdf`);
+  }
+  await page.locator('#month-prev').click();
+  assert.equal(await page.locator('#reportfilter').inputValue(), '225112');
+  assert.match(await page.locator('#reportchart').innerText(), /Nenhum atendimento/);
+  assert.deepEqual(await page.locator('#reportmetrics strong').allTextContents(), ['0']);
+  await page.locator('#month-next').click();
+  await page.locator('#reportfilter').selectOption('all');
+  assert.deepEqual(await page.locator('#reporttable tfoot td').allTextContents(), ['1', '5', '6']);
+  log('relatórios mensais por especialidade · total, gráfico, tabela, CSV, impressão e competência sem dados');
   await nav(page, 'bpa');
   assert.match(await page.locator('#bpastats').innerText(), /6 atendimento/);
   await page.locator('#month-prev').click();
@@ -308,6 +327,10 @@ async function testUpdate(ctx, base) {
   await page.reload();
   assert.deepEqual(await stored(page), fixture);
   await selectMonth(page, '2025-04');
+  await nav(page, 'relatorios');
+  await page.locator('#reportfilter').selectOption('225112');
+  assert.deepEqual(await page.locator('#reporttable thead th').allTextContents(), ['Idade', 'Neuropediatria']);
+  assert.deepEqual(await page.locator('#reportmetrics strong').allTextContents(), ['156']);
   await nav(page, 'bpa');
   assert.equal(await page.locator('#preview .sheet').count(), 2);
   await print(page, '#printbpa', 'offline-bpa.pdf');

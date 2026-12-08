@@ -50,7 +50,7 @@
         <button type="button" data-tab="relatorios"><svg class="icon"><use href="#i-chart"/></svg><span>Relatórios</span></button>
         <button type="button" data-tab="bpa"><svg class="icon"><use href="#i-form"/></svg><span>Gerar BPA-C</span></button>
       </nav>
-      <div class="sidebar-footer"><span>Produção BPA-C</span><small>Versão 1.2</small></div>
+      <div class="sidebar-footer"><span>Produção BPA-C</span><small>Versão 1.2.1</small></div>
     </aside>
     <main id="main">
       <div class="page-head">
@@ -142,12 +142,18 @@
       </section>
 
       <section id="relatorios" class="panel" aria-labelledby="heading" hidden>
+        <div class="card section-head">
+          <div><label for="reportfilter">Especialidade</label><select id="reportfilter">
+            <option value="all">Todas</option><option value="225133">Psiquiatria</option><option value="225112">Neuropediatria</option>
+          </select></div>
+          <div class="buttons">
+            <button type="button" id="printreport" class="secondary">Imprimir / PDF</button><button type="button" id="csv">Exportar CSV</button>
+          </div>
+        </div>
         <div id="reportmetrics" class="metrics"></div>
         <div class="card chart-card"><h3>Atendimentos por idade</h3><div id="reportchart"></div></div>
         <div class="card">
-          <div class="section-head"><h3>Quantidades por especialidade e idade</h3><div class="buttons">
-            <button type="button" id="printreport" class="secondary">Imprimir / PDF</button><button type="button" id="csv">Exportar CSV</button>
-          </div></div>
+          <h3>Quantidades por especialidade e idade</h3>
           <div id="reporttable"></div>
         </div>
       </section>
@@ -200,7 +206,7 @@
           </div>
         </div>
       </section>
-      <footer>Produção BPA-C · Versão 1.2 <span>Ferramenta independente, sem integração ao SIA/SUS.</span></footer>
+      <footer>Produção BPA-C · Versão 1.2.1 <span>Ferramenta independente, sem integração ao SIA/SUS.</span></footer>
     </main>
   </div>
   <div id="toast" role="status" aria-atomic="true"></div>
