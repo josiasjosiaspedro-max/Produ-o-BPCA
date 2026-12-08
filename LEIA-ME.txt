@@ -1,0 +1,16 @@
+PRODUÇÃO BPA-C — versão 1.1 (homologação)
+Núcleo de Apoio à Saúde Mental — São Caetano, PE
+
+O ícone escolhido foi preservado, apenas redimensionado. As funções da versão 1.0 foram mantidas.
+
+INSTALAÇÃO
+Publique o conteúdo completo desta pasta (index.html, manifest.webmanifest, sw.js e icons/) em hospedagem estática HTTPS.
+Android: abra o endereço no Chrome e toque em Instalar aplicativo ou use o menu do navegador.
+iPhone: abra no Safari, Compartilhar > Adicionar à Tela de Início.
+Windows: abra no Edge ou Chrome, use Instalar aplicativo (ou menu Aplicativos). A instalação é uma PWA, não um .exe.
+Para teste no próprio computador, se Python 3 estiver instalado, abra um terminal nesta pasta e execute: python -m http.server 8765 --bind 127.0.0.1. Abra http://localhost:8765/ no navegador.
+O arquivo index.html também pode ser aberto diretamente, mas a instalação e o modo offline PWA exigem HTTPS ou localhost.
+Após o primeiro acesso online e a ativação do service worker, os arquivos do aplicativo ficam disponíveis offline.
+
+IMPORTANTE
+Esta versão não foi publicada. Armazena dados no navegador, sem login, sem sincronização e sem envio ao SIA/SUS. Exporte um backup antes de migrar de endereço, navegador ou dispositivo. Use dados fictícios nesta fase. A idade pelo ano de nascimento é estimada; confira a idade real antes de emitir o BPA-C. Confira os dados oficiais do estabelecimento e códigos. As marcas do formulário permanecem as redesenhadas da versão 1.0.
